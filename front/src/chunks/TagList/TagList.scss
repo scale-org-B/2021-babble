@@ -1,0 +1,12 @@
+.tag-list-container {
+  & {
+    .linear-layout {
+      flex-wrap: wrap;
+      gap: 1rem 0;
+    }
+  }
+
+  .tag-container {
+    margin-right: 1rem;
+  }
+}

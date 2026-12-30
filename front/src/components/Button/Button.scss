@@ -1,0 +1,92 @@
+@use '../../../style/variables' as v;
+@use '../../../style/functions' as f;
+@use '../../../style/mixins' as m;
+
+.round-button {
+  border-radius: 50rem;
+  height: fit-content;
+}
+
+.square-button {
+  border-radius: 1rem;
+  height: fit-content;
+}
+
+button {
+  min-width: max-content;
+
+  &.tiny {
+    padding: f.button-padding(tiny);
+  }
+
+  &.small {
+    padding: f.button-padding(small);
+  }
+
+  &.medium {
+    padding: f.button-padding(medium);
+  }
+
+  &.large {
+    padding: f.button-padding(large);
+  }
+
+  &.block {
+    width: 100%;
+    height: 100%;
+  }
+
+  &.colored {
+    background: linear-gradient(
+      150deg,
+      f.primary(babble-pink) 0%,
+      f.primary(babble-pink-light) 100%
+    );
+    box-shadow: v.$button-box-shadow;
+    color: f.grey-scale(0);
+    border: 1px solid f.primary(babble-pink);
+
+    &:hover {
+      background: linear-gradient(
+        60deg,
+        f.primary(babble-pink-1) 0%,
+        f.primary(babble-pink-light) 100%
+      );
+      background-color: f.primary(babble-pink-1);
+    }
+
+    &:active {
+      background: f.primary(babble-pink-3);
+      background-color: f.primary(babble-pink-2);
+    }
+  }
+
+  &.line {
+    background-color: f.grey-scale(0);
+    border: 1px solid f.primary(babble-pink);
+
+    &:hover {
+      background-color: f.grey-scale(1);
+      border-color: f.primary(babble-pink-1);
+    }
+
+    &:active {
+      background-color: f.grey-scale(2);
+      border-color: f.primary(babble-pink-2);
+    }
+  }
+}
+
+@include m.media(mobile-down, mobile) {
+  .round-button {
+    width: 100%;
+    min-width: 100%;
+    max-width: 100%;
+  }
+
+  .square-button {
+    width: 100%;
+    min-width: 100%;
+    max-width: 100%;
+  }
+}

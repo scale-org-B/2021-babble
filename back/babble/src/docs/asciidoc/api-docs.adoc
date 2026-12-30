@@ -1,0 +1,612 @@
+= Babble API Docs
+Wilder<gyuhanKang@gmail.com>
+1.0.0, 15/07/2021
+:toc: left
+:sectnums:
+
+== Common Http Method
+
+[width="15%"]
+[cols="^,^",options="headers"]
+|===
+| Method | Content
+
+| `GET`
+| 읽기
+
+| `POST`
+| 추가
+
+| `PUT`
+| 수정
+
+| `DELETE`
+| 삭제
+|===
+
+== Common Exceptions
+
+```
+# 클라이언트 입력 예외
+## status code: 400
+
+# 권한 없음 예외
+## status code: 401
+
+# NotFound 예외
+## status code: 404
+
+# Duplicate 예외
+## status code: 409
+
+# 서버 내부 예외
+## status code: 500
+```
+
+```json
+{
+  "message": "에러 내용"
+}
+```
+
+== 유저
+
+=== 유저 생성 API
+
+==== HTTP Request
+
+include::{snippets}/create-user/http-request.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/create-user/request-fields.adoc[]
+
+==== HTTP Response
+
+include::{snippets}/create-user/http-response.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/create-user/response-fields.adoc[]
+
+== 게임
+
+=== 게임 리스트 조회 API (Deprecated)
+
+> Deprecated: 게임 리스트 조회 API(Pagination)를 사용하는 것을 권장합니다.
+
+==== HTTP Request
+
+include::{snippets}/read-games/http-request.adoc[]
+
+==== HTTP Response
+
+include::{snippets}/read-games/http-response.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/read-games/response-fields.adoc[]
+
+=== 게임 리스트 조회 API (Pagination)
+
+==== HTTP Request
+
+include::{snippets}/read-games-beta/http-request.adoc[]
+
+==== HTTP Response
+
+include::{snippets}/read-games-beta/http-response.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/read-games-beta/response-fields.adoc[]
+
+=== 게임 키워드 검색 API
+
+==== HTTP Request
+
+include::{snippets}/read-games-names/http-request.adoc[]
+
+==== HTTP Response
+
+include::{snippets}/read-games-names/http-response.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/read-games-names/response-fields.adoc[]
+
+=== 게임 단일 조회 API
+
+==== HTTP Request
+
+include::{snippets}/read-game/http-request.adoc[]
+
+==== HTTP Response
+
+include::{snippets}/read-game/http-response.adoc[]
+include::{snippets}/read-game/response-fields.adoc[]
+
+=== 게임 이미지 리스트 조회 API
+
+==== HTTP Request
+
+include::{snippets}/read-game-images/http-request.adoc[]
+
+==== HTTP Response
+
+include::{snippets}/read-game-images/http-response.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/read-game-images/response-fields.adoc[]
+
+=== 단일 게임 이미지 조회 API
+
+==== HTTP Request
+
+include::{snippets}/read-game-images/http-request.adoc[]
+
+==== HTTP Response
+
+include::{snippets}/read-game-images/http-response.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/read-game-images/response-fields.adoc[]
+
+=== 게임 등록 API
+
+> Accessible only from allowed ip.
+
+==== HTTP Request
+
+include::{snippets}/create-game/http-request.adoc[]
+
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/create-game/request-fields.adoc[]
+
+==== HTTP Response
+
+include::{snippets}/create-game/http-response.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/create-game/response-fields.adoc[]
+
+=== 게임 수정 API
+
+> Accessible only from allowed ip.
+
+==== HTTP Request
+
+include::{snippets}/update-game/http-request.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/update-game/request-fields.adoc[]
+
+==== HTTP Response
+
+include::{snippets}/update-game/http-response.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/update-game/response-fields.adoc[]
+
+=== 게임 삭제 API
+
+> Accessible only from allowed ip.
+
+==== HTTP Request
+
+include::{snippets}/delete-game/http-request.adoc[]
+
+==== HTTP Response
+
+include::{snippets}/delete-game/http-response.adoc[]
+
+== 방
+
+=== 방 조회 API
+
+==== HTTP Request
+
+include::{snippets}/read-room/http-request.adoc[]
+
+==== HTTP Response
+
+include::{snippets}/read-room/http-response.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/read-room/response-fields.adoc[]
+
+=== 방 리스트 조회 API
+
+==== HTTP Request
+
+include::{snippets}/read-rooms/http-request.adoc[]
+
+==== HTTP Response
+
+include::{snippets}/read-rooms/http-response.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/read-rooms/response-fields.adoc[]
+
+=== 방 생성 API
+
+==== HTTP Request
+
+include::{snippets}/create-room/http-request.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/create-room/request-fields.adoc[]
+
+==== HTTP Response
+
+include::{snippets}/create-room/http-response.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/create-room/response-fields.adoc[]
+
+== 태그
+
+=== 태그 전체 조회 API (Deprecated)
+
+> Deprecated: 태그 키워드 검색 API를 사용하는 것을 권장합니다.
+
+==== HTTP Request
+
+include::{snippets}/read-tags/http-request.adoc[]
+
+==== HTTP Response
+
+include::{snippets}/read-tags/http-response.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/read-tags/response-fields.adoc[]
+
+=== 태그 키워드 검색 API
+
+==== HTTP Request
+
+include::{snippets}/read-tags-beta/http-request.adoc[]
+
+==== HTTP Response
+
+include::{snippets}/read-tags-beta/http-response.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/read-tags-beta/response-fields.adoc[]
+
+=== 태그 단일 조회 API
+
+==== HTTP Request
+
+include::{snippets}/read-tag/http-request.adoc[]
+
+==== HTTP Response
+
+include::{snippets}/read-tag/http-response.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/read-tag/response-fields.adoc[]
+
+=== 태그 등록 API
+
+> Accessible only from allowed ip.
+
+==== HTTP Request
+
+include::{snippets}/create-tag/http-request.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/create-tag/request-fields.adoc[]
+
+==== HTTP Response
+
+include::{snippets}/create-tag/http-response.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/create-tag/response-fields.adoc[]
+
+=== 태그 수정 API
+
+> Accessible only from allowed ip.
+
+==== HTTP Request
+
+include::{snippets}/update-tag/http-request.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/update-tag/request-fields.adoc[]
+
+==== HTTP Response
+
+include::{snippets}/update-tag/http-response.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/update-tag/response-fields.adoc[]
+
+=== 태그 삭제 API
+
+> Accessible only from allowed ip.
+
+==== HTTP Request
+
+include::{snippets}/delete-tag/http-request.adoc[]
+
+==== HTTP Response
+
+include::{snippets}/delete-tag/http-response.adoc[]
+
+== 이미지
+
+=== 이미지 파일 전체 조회 API
+
+==== HTTP Request
+
+include::{snippets}/read-images/http-request.adoc[]
+
+==== Http Response
+
+include::{snippets}/read-images/http-response.adoc[]
+
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/read-images/response-fields.adoc[]
+
+=== 이미지 저장 API
+
+==== HTTP Request
+
+include::{snippets}/create-image/http-request.adoc[]
+
+이미지 최대 크기: 10MB
+HTTP 요청 최대 크기: 11MB
+
+모든 이미지 파일이 Progressive JPEG 파일로 변환되어 저장됩니다.
+
+==== Http Response
+
+include::{snippets}/create-image/http-response.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/create-image/response-fields.adoc[]
+
+
+== 관리자
+
+> Accessible only from allowed ip.
+
+=== 관리자 전체 조회 API
+
+==== HTTP Request
+
+include::{snippets}/read-administrators/http-request.adoc[]
+
+==== HTTP Response
+
+include::{snippets}/read-administrators/http-response.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/read-administrators/response-fields.adoc[]
+
+=== 관리자 등록 API
+
+==== HTTP Request
+
+include::{snippets}/create-administrator//http-request.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/create-administrator/request-fields.adoc[]
+
+==== HTTP Response
+
+include::{snippets}/create-administrator/http-response.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/create-administrator/response-fields.adoc[]
+
+=== 관리자 삭제 API
+
+==== HTTP Request
+
+include::{snippets}/delete-administrator/http-request.adoc[]
+
+==== HTTP Response
+
+include::{snippets}/delete-administrator/http-response.adoc[]
+
+== 슬라이더
+
+=== 슬라이더 전체 조회 API
+
+==== HTTP Request
+
+include::{snippets}/read-sliders/http-request.adoc[]
+
+==== HTTP Response
+
+include::{snippets}/read-sliders/http-response.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/read-sliders/response-fields.adoc[]
+
+=== 슬라이더 등록 API
+
+==== HTTP Request
+
+include::{snippets}/create-slider/http-request.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/create-slider/request-fields.adoc[]
+
+==== HTTP Response
+
+include::{snippets}/create-slider/http-response.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/create-slider/response-fields.adoc[]
+
+=== 슬라이더 삭제 API
+
+==== HTTP Request
+
+include::{snippets}/delete-slider/http-request.adoc[]
+
+==== HTTP Response
+
+include::{snippets}/delete-slider/http-response.adoc[]
+
+=== 슬라이더 순서 변경 API
+
+==== HTTP Request
+
+include::{snippets}/update-slider/http-request.adoc[]
+
+==== HTTP Response
+
+include::{snippets}/update-slider/http-response.adoc[]
+
+== 게시판
+
+=== 게시글 등록 API
+
+==== HTTP Request
+
+include::{snippets}/create-post/http-request.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/create-post/request-fields.adoc[]
+
+==== HTTP Response
+
+include::{snippets}/create-post/http-response.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/create-post/response-fields.adoc[]
+
+=== 게시글 단일 조회 API
+
+==== HTTP Request
+
+include::{snippets}/read-post/http-request.adoc[]
+
+==== HTTP Response
+
+include::{snippets}/read-post/http-response.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/read-post/response-fields.adoc[]
+
+=== 게시판 전체 조회 API
+
+==== HTTP Request
+
+include::{snippets}/read-posts/http-request.adoc[]
+
+==== HTTP Response
+
+include::{snippets}/read-posts/http-response.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/read-posts/response-fields.adoc[]
+
+=== 게시판 페이지 조회 API
+
+==== HTTP Request
+
+include::{snippets}/read-posts-page/http-request.adoc[]
+
+==== HTTP Response
+
+include::{snippets}/read-posts-page/http-response.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/read-posts-page/response-fields.adoc[]
+
+=== 게시판 검색 API
+
+==== HTTP Request
+
+include::{snippets}/search-posts/http-request.adoc[]
+
+==== HTTP Response
+
+include::{snippets}/search-posts/http-response.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/search-posts/response-fields.adoc[]
+
+=== 게시판 카테고리 검색 API
+
+==== HTTP Request
+
+include::{snippets}/category-posts/http-request.adoc[]
+
+==== HTTP Response
+
+include::{snippets}/category-posts/http-response.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/category-posts/response-fields.adoc[]
+
+=== 게시글 수정 API
+
+==== HTTP Request
+
+include::{snippets}/update-post/http-request.adoc[]
+
+==== HTTP Response
+
+include::{snippets}/update-post/http-response.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/update-post/response-fields.adoc[]
+
+=== 게시글 좋아요 API
+
+==== HTTP Request
+
+include::{snippets}/like-post/http-request.adoc[]
+
+==== HTTP Response
+
+include::{snippets}/like-post/http-response.adoc[]
+[width="40%"]
+[cols="^,^,^",options="headers"]
+include::{snippets}/like-post/response-fields.adoc[]
+
+=== 게시글 삭제 API
+
+==== HTTP Request
+
+include::{snippets}/delete-post/http-request.adoc[]
+
+==== HTTP Response
+
+include::{snippets}/delete-post/http-response.adoc[]
+
+== WebSocket
+
+=== 방 입장 API
+
+==== HTTP Request
+
+include::{snippets}/../../src/docs/custom-snippets/chat-room-connect/web-socket-request.adoc[]
+
+==== HTTP Response
+
+include::{snippets}/../../src/docs/custom-snippets/chat-room-connect/web-socket-response.adoc[]
+
+=== 방 입장 정보 업데이트 API
+
+==== WebSocket Send
+
+include::{snippets}/../../src/docs/custom-snippets/chat-room-update/web-socket-request.adoc[]
+
+==== WebSocket Subscribe
+
+include::{snippets}/../../src/docs/custom-snippets/user-list/web-socket-response.adoc[]
+
+=== 채팅 전송 API
+
+==== WebSocket Send
+
+include::{snippets}/../../src/docs/custom-snippets/chat-send/web-socket-request.adoc[]
+
+==== WebSocket Subscribe
+
+include::{snippets}/../../src/docs/custom-snippets/chat-send/web-socket-response.adoc[]
